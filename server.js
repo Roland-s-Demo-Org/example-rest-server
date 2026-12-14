@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken')
 const app = express();
 app.use(express.json());
 app.use(logger('dev'));
+app.use('/files', require('./routes/files'));
 
 const JWT_SECRET = process.env.JWT_SECRET || 'cribl';
 
