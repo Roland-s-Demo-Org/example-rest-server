@@ -29,6 +29,8 @@ app.get('/', (req, res) => res.send(`It's a goat parade! ${'🐐'.repeat(20)}`))
 
 const echo = (req, res) => res.json({headers: req.headers, body: req.body, query: req.query});
 
+app.get('/healthz', (req, res) => res.json({ status: 'ok', uptime: process.uptime() }));
+
 app.get('/echo', echo);
 app.post('/echo', echo);
 
